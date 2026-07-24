@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>net11 — AddProject throws</title>
+    <base href="/" />
+    <script>
+        // Keeps the first 200 console lines, so the head of any stack trace survives.
+        // In the console: copy(reproLog.join('\n'))
+        window.reproLog = [];
+        for (const level of ['log', 'warn', 'error']) {
+            const original = console[level];
+            console[level] = (...args) => {
+                if (window.reproLog.length < 200) {
+                    window.reproLog.push(level + ': ' + args.map(String).join(' '));
+                }
+                original.apply(console, args);
+            };
+        }
+        window.reproStatus = (text, ok) => {
+            const el = document.getElementById('status');
+            el.textContent = text;
+            el.style.color = ok === true ? 'green' : ok === false ? 'red' : 'inherit';
+        };
+    </script>
+</head>
+<body style="font-family: system-ui, sans-serif; margin: 2rem;">
+    <h1>net11.0 — actual: AddProject throws PlatformNotSupportedException</h1>
+    <pre id="status" style="padding: 1rem; border: 1px solid #ccc; white-space: pre-wrap;">loading...</pre>
+    <script src="_framework/blazor.webassembly.js"></script>
+</body>
+</html>

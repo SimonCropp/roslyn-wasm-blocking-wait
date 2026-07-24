@@ -1,0 +1,18 @@
+<Project>
+  <PropertyGroup>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <!-- Single-threaded wasm, which is the Blazor WebAssembly default and the configuration under
+         test. Enabling WasmEnableThreads is the documented way to allow blocking waits, but it makes
+         the .NET 11 runtime fail to start — see https://github.com/SimonCropp/wasm-threads-startup-crash -->
+    <WasmEnableThreads>false</WasmEnableThreads>
+    <!-- The interpreter path. Irrelevant to this bug (the throw is a managed platform check, not
+         codegen) but kept explicit so the configuration is unambiguous. -->
+    <RunAOTCompilation>false</RunAOTCompilation>
+    <!-- Roslyn is reflection and MEF heavy; trimming would remove parts of it and muddy the repro. -->
+    <PublishTrimmed>false</PublishTrimmed>
+    <!-- Stable _framework filenames, so rebuilding under a running dev server does not leave the
+         browser on a boot manifest pointing at files the rebuild deleted. -->
+    <WasmFingerprintAssets>false</WasmFingerprintAssets>
+  </PropertyGroup>
+</Project>

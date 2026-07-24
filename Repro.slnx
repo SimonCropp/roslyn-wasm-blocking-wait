@@ -1,0 +1,11 @@
+<Solution>
+  <Folder Name="/Solution Items/">
+    <File Path="readme.md" />
+    <File Path="Workspace.cs" />
+    <File Path="BlazorMain.cs" />
+    <File Path="Directory.Build.props" />
+    <File Path="global.json" />
+  </Folder>
+  <Project Path="Net10/Net10.csproj" />
+  <Project Path="Net11/Net11.csproj" />
+</Solution>
